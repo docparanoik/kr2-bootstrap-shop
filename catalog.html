@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог | Высотное бюро</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+  </head>
+  <body id="top" class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable position-absolute start-0 top-0 z-3 bg-white p-2" href="#content">К содержанию</a>
+    <header class="site-header border-bottom">
+      <nav class="navbar navbar-expand-md site-nav py-3" aria-label="Основное меню">
+        <div class="container">
+          <a class="navbar-brand brand" href="index.html"><span class="brand__mark" aria-hidden="true">∧</span> Высотное бюро</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Открыть меню">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="site-menu">
+            <ul class="navbar-nav ms-auto gap-md-3">
+              <li class="nav-item"><a class="nav-link site-nav__link" href="index.html">Главная</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link active" aria-current="page" href="catalog.html">Каталог</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link" href="guide.html">Подбор рюкзака</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link" href="order.html">Заявка</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="flex-grow-1" id="content">
+      <section class="container pt-4 pt-lg-5">
+        <h1 class="mb-2">Каталог рюкзаков</h1>
+        <p class="lead text-body-secondary mb-4">Выберите модель под свой маршрут.</p>
+        <div class="filter p-3 mb-4" id="catalog-filters" hidden>
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="filter-purpose">Назначение</label>
+              <select class="form-select" id="filter-purpose">
+                <option value="">Все маршруты</option>
+                <option value="day">Дневные походы</option>
+                <option value="climb">Восхождения</option>
+                <option value="trek">Многодневные походы</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-auto">
+              <button class="btn btn-outline-primary" type="button" id="reset-filters">Сбросить</button>
+            </div>
+          </div>
+          <p class="small text-body-secondary mb-0 mt-3" id="catalog-count" role="status"></p>
+        </div>
+        <h2 class="visually-hidden">Модели</h2>
+        <div class="row g-4" id="catalog-models">
+          <div class="col-12 col-md-6 col-lg-4" data-purpose="day" data-volume="24">
+            <article class="card h-100 product-card">
+              <img class="card-img-top product-card__image" src="images/saddle.webp" alt="Тёмно-зелёный рюкзак «Седло»" loading="lazy">
+              <div class="card-body product-card__body d-flex flex-column align-items-start p-3 p-lg-4">
+                <span class="badge product-card__badge position-absolute top-0 start-0 m-2">Однодневные</span>
+                <h3 class="card-title product-card__title h4">«Седло» · 24 л</h3>
+                <p class="card-text text-body-secondary mb-4">Компактный рюкзак для воды, ветровки и перекуса.</p>
+                <div class="product-card__foot d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 border-top pt-2 mt-auto">
+                  <strong>7 900 ₽</strong>
+                  <a class="btn btn-outline-primary" href="product.html" aria-label="Подробнее о модели «Седло»">Подробнее</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4" data-purpose="climb" data-volume="38">
+            <article class="card h-100 product-card">
+              <img class="card-img-top product-card__image" src="images/traverse.webp" alt="Синий рюкзак «Траверс»" loading="lazy">
+              <div class="card-body product-card__body d-flex flex-column align-items-start p-3 p-lg-4">
+                <span class="badge product-card__badge position-absolute top-0 start-0 m-2">Штурмовые</span>
+                <h3 class="card-title product-card__title h4">«Траверс» · 38 л</h3>
+                <p class="card-text text-body-secondary mb-4">Узкий рюкзак с внешней шнуровкой для дополнительного слоя.</p>
+                <div class="product-card__foot d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 border-top pt-2 mt-auto">
+                  <strong>11 900 ₽</strong>
+                  <a class="btn btn-outline-primary" href="traverse.html" aria-label="Подробнее о модели «Траверс»">Подробнее</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4" data-purpose="trek" data-volume="55">
+            <article class="card h-100 product-card">
+              <img class="card-img-top product-card__image" src="images/moraine.webp" alt="Рюкзак «Морена»" loading="lazy">
+              <div class="card-body product-card__body d-flex flex-column align-items-start p-3 p-lg-4">
+                <span class="badge product-card__badge position-absolute top-0 start-0 m-2">Походные</span>
+                <h3 class="card-title product-card__title h4">«Морена» · 55 л</h3>
+                <p class="card-text text-body-secondary mb-4">Вместительный рюкзак для ночёвок и автономных маршрутов.</p>
+                <div class="product-card__foot d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 border-top pt-2 mt-auto">
+                  <strong>15 900 ₽</strong>
+                  <a class="btn btn-outline-primary" href="moraine.html" aria-label="Подробнее о модели «Морена»">Подробнее</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer py-4 mt-5">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <strong>Высотное бюро</strong>
+        <span>Учебный каталог снаряжения</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/catalog.js"></script>
+  </body>
+</html>
