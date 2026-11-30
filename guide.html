@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Подбор рюкзака | Высотное бюро</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+  </head>
+  <body id="top" class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable position-absolute start-0 top-0 z-3 bg-white p-2" href="#content">К содержанию</a>
+    <header class="site-header border-bottom">
+      <nav class="navbar navbar-expand-md site-nav py-3" aria-label="Основное меню">
+        <div class="container">
+          <a class="navbar-brand brand" href="index.html"><span class="brand__mark" aria-hidden="true">∧</span> Высотное бюро</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Открыть меню">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="site-menu">
+            <ul class="navbar-nav ms-auto gap-md-3">
+              <li class="nav-item"><a class="nav-link site-nav__link" href="index.html">Главная</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link" href="catalog.html">Каталог</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link active" aria-current="page" href="guide.html">Подбор рюкзака</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link" href="order.html">Заявка</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="flex-grow-1" id="content">
+      <div class="container pt-4 pt-lg-5">
+        <h1 class="mb-4">Как выбрать объём рюкзака</h1>
+        <section class="mb-5" aria-labelledby="route-title">
+          <h2 class="h4" id="route-title">Выберите тип маршрута</h2>
+          <div class="nav nav-tabs guide-tabs" role="tablist" aria-label="Тип маршрута">
+            <button class="nav-link active" id="tab-day" data-bs-toggle="tab" data-bs-target="#route-day"
+              type="button" role="tab" aria-controls="route-day" aria-selected="true">Дневной поход</button>
+            <button class="nav-link" id="tab-climb" data-bs-toggle="tab" data-bs-target="#route-climb"
+              type="button" role="tab" aria-controls="route-climb" aria-selected="false">Восхождение</button>
+            <button class="nav-link" id="tab-trek" data-bs-toggle="tab" data-bs-target="#route-trek"
+              type="button" role="tab" aria-controls="route-trek" aria-selected="false">Поход с ночёвкой</button>
+          </div>
+          <div class="tab-content border border-top-0 rounded-bottom bg-white p-3 p-md-4">
+            <div class="tab-pane fade show active" id="route-day" role="tabpanel" aria-labelledby="tab-day" tabindex="0">
+              <h3 class="h5">24 л · «Седло»</h3>
+              <p>На день без ночёвки обычно хватает места для воды, перекуса, дождевика и тёплого слоя.</p>
+              <a class="btn btn-outline-primary" href="catalog.html?purpose=day">Показать в каталоге</a>
+            </div>
+            <div class="tab-pane fade" id="route-climb" role="tabpanel" aria-labelledby="tab-climb" tabindex="0">
+              <h3 class="h5">38 л · «Траверс»</h3>
+              <p>В штурмовой рюкзак помещается больше тёплой одежды и личного снаряжения. Объём зависит от маршрута и набора вещей.</p>
+              <a class="btn btn-outline-primary" href="catalog.html?purpose=climb">Показать в каталоге</a>
+            </div>
+            <div class="tab-pane fade" id="route-trek" role="tabpanel" aria-labelledby="tab-trek" tabindex="0">
+              <h3 class="h5">55 л · «Морена»</h3>
+              <p>Если несёте спальник, коврик и часть общего снаряжения, сначала проверьте их суммарный объём и вес.</p>
+              <a class="btn btn-outline-primary" href="catalog.html?purpose=trek">Показать в каталоге</a>
+            </div>
+          </div>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 class="h4" id="faq-title">Частые вопросы</h2>
+          <div class="accordion" id="guide-faq">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-fit"
+                aria-expanded="false" aria-controls="faq-fit">Как проверить посадку?</button>
+            </h3>
+            <div class="accordion-collapse collapse" id="faq-fit" data-bs-parent="#guide-faq">
+              <div class="accordion-body">Уложите предполагаемый груз, затяните пояс на тазовых костях и отрегулируйте лямки. Пройдитесь и проверьте, не давит ли пояс и не уходит ли рюкзак в сторону.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-volume"
+                aria-expanded="false" aria-controls="faq-volume">Что измерить перед выбором объёма?</button>
+            </h3>
+            <div class="accordion-collapse collapse" id="faq-volume" data-bs-parent="#guide-faq">
+              <div class="accordion-body">Разложите вещи на один день или на весь поход. Начните с самых объёмных: спальника, утепления и запасной одежды.</div>
+            </div>
+          </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer py-4 mt-5">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <strong>Высотное бюро</strong>
+        <span>Учебный каталог снаряжения</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

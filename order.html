@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Заявка | Высотное бюро</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+  </head>
+  <body id="top" class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable position-absolute start-0 top-0 z-3 bg-white p-2" href="#content">К содержанию</a>
+    <header class="site-header border-bottom">
+      <nav class="navbar navbar-expand-md site-nav py-3" aria-label="Основное меню">
+        <div class="container">
+          <a class="navbar-brand brand" href="index.html"><span class="brand__mark" aria-hidden="true">∧</span> Высотное бюро</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Открыть меню">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="site-menu">
+            <ul class="navbar-nav ms-auto gap-md-3">
+              <li class="nav-item"><a class="nav-link site-nav__link" href="index.html">Главная</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link" href="catalog.html">Каталог</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link" href="guide.html">Подбор рюкзака</a></li>
+              <li class="nav-item"><a class="nav-link site-nav__link active" aria-current="page" href="order.html">Заявка</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="flex-grow-1" id="content">
+      <div class="container pt-4 pt-lg-5">
+        <h1 class="mb-4">Заявка на рюкзак</h1>
+        <div class="row g-4 align-items-start">
+          <aside class="col-12 col-lg-4">
+            <div class="alert alert-info mb-0" id="demo-note">
+              <h2 class="alert-heading h5">Учебная форма</h2>
+              <p class="mb-0">Используйте вымышленные контакты. После проверки полей появится подтверждение. Данные остаются в браузере.</p>
+            </div>
+          </aside>
+          <div class="col-12 col-lg-8">
+            <noscript><p class="alert alert-warning">Для работы формы требуется JavaScript.</p></noscript>
+            <form class="order-form bg-white border p-3 p-md-4" id="order-form" aria-describedby="demo-note">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="customer-name">Имя</label>
+                  <input class="form-control" id="customer-name" name="name" autocomplete="given-name" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="customer-email">E-mail</label>
+                  <input class="form-control" id="customer-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="customer-phone">Телефон</label>
+                  <div class="input-group">
+                    <span class="input-group-text" id="phone-prefix">+7</span>
+                    <input class="form-control" id="customer-phone" name="phone" type="tel" inputmode="numeric"
+                      autocomplete="tel-national" pattern="[0-9]{10}" placeholder="9001234567"
+                      aria-describedby="phone-prefix phone-hint" required>
+                  </div>
+                  <div class="form-text" id="phone-hint">Введите 10 цифр после +7.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="order-model">Модель</label>
+                  <select class="form-select" id="order-model" name="model" required>
+                    <option value="">Выберите рюкзак</option>
+                    <option value="saddle">Седло · 24 л</option>
+                    <option value="traverse">Траверс · 38 л</option>
+                    <option value="moraine">Морена · 55 л</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="order-comment">Комментарий (необязательно)</label>
+                  <textarea class="form-control" id="order-comment" name="comment" rows="3" maxlength="500"></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" id="order-consent" name="consent" type="checkbox" required>
+                    <label class="form-check-label" for="order-consent">Согласен на обработку данных в учебном примере</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-primary" type="submit" disabled>Отправить заявку</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="modal fade" id="order-confirmation" tabindex="-1" aria-labelledby="confirmation-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="confirmation-title">Заявка заполнена</h2>
+              <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+              <p>Выбранная модель: <strong id="confirmed-model"></strong>.</p>
+              <p class="mb-0">Поля прошли проверку. Данные не отправлены.</p>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-primary" type="button" data-bs-dismiss="modal">Готово</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer py-4 mt-5">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <strong>Высотное бюро</strong>
+        <span>Учебный каталог снаряжения</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/order.js"></script>
+  </body>
+</html>
